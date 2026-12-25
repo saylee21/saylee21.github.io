@@ -191,18 +191,6 @@
   .lab .margin{margin-top:16px;}
   .lab .prs a:hover{background:var(--yellow);}
 
-  /* Open work */
-  .section-sub{font-family:var(--mono); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--pink); margin:56px 0 14px;}
-  .openlist{margin-top:4px;}
-  .openrow{display:grid; grid-template-columns:200px minmax(0,1fr) 170px; gap:16px; align-items:baseline; border-top:2px solid var(--ink); padding:14px 0;}
-  .openrow:last-child{border-bottom:2px solid var(--ink);}
-  .openrow .proj{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--soft);}
-  .openrow a.t{font-size:17px; font-weight:700; text-decoration:none; line-height:1.35;}
-  .openrow a.t:hover{color:var(--blue); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
-  .openrow .st{font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--soft); text-align:right; line-height:1.5;}
-  .openfoot{font-family:var(--mono); font-size:12px; color:var(--soft); margin-top:16px;}
-  .openfoot a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
-
   /* Resume */
   .resume-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:50px;}
   .resume-dl{margin:-24px 0 34px;}
@@ -254,8 +242,6 @@
     .case:nth-child(2){margin-top:0;}
     .flow{height:250px;}
     .flow .lbl{font-size:10px;}
-    .openrow{grid-template-columns:1fr; gap:4px;}
-    .openrow .st{text-align:left;}
   }
   @media (max-width:500px){
     body{font-size:16px;}
@@ -361,7 +347,6 @@
           <a href="https://github.com/vllm-project/aibrix/pull/3602" target="_blank" rel="noopener">#3602 watch age</a>
           <a href="https://github.com/vllm-project/aibrix/pull/3607" target="_blank" rel="noopener">#3607 CI on 1.31</a>
         </div>
-        <div class="margin">Next: take a stale replica out of rotation, built and in testing (<a href="https://github.com/vllm-project/aibrix/pull/3878" target="_blank" rel="noopener">#3878</a>).</div>
       </article>
     </div>
   </section>
@@ -435,17 +420,6 @@
     <div class="legend"><span><i style="background:var(--blue)"></i>AIBrix</span><span><i style="background:var(--pink)"></i>llm-d</span><span><i style="background:var(--yellow)"></i>Kubernetes ecosystem</span><span class="legend-tip">each square is one merged PR, tap it to open</span></div>
     <div class="layers" id="layers"></div>
 
-    <div class="section-sub">Open now</div>
-    <div class="openlist">
-      <div class="openrow"><span class="proj">vLLM AIBrix · RFC #3866</span><a class="t" href="https://github.com/vllm-project/aibrix/issues/3866" target="_blank" rel="noopener">Stop KV event sync index cleanup from stalling prefix-cache routing, 0.2 to 0.4 s at about 1M blocks</a><span class="st">proposed, prototype ready</span></div>
-      <div class="openrow"><span class="proj">vLLM AIBrix · PR #3878</span><a class="t" href="https://github.com/vllm-project/aibrix/pull/3878" target="_blank" rel="noopener">Take a stale gateway replica out of rotation behind --readiness-follows-discovery</a><span class="st">open, in testing</span></div>
-      <div class="openrow"><span class="proj">NVIDIA Dynamo · #829</span><a class="t" href="https://github.com/ai-dynamo/frontend-crates/issues/829" target="_blank" rel="noopener">Tool-call parsers take quadratic time while a parameter streams, 1.9 s to 1.7 ms on 128 KB</a><span class="st">proposed, fix ready</span></div>
-      <div class="openrow"><span class="proj">NVIDIA Dynamo · #20765</span><a class="t" href="https://github.com/ai-dynamo/dynamo/issues/20765" target="_blank" rel="noopener">The frontend keeps routing on stale Kubernetes discovery while /health says 200</a><span class="st">proposed</span></div>
-      <div class="openrow"><span class="proj">NVIDIA Dynamo · PR #20774</span><a class="t" href="https://github.com/ai-dynamo/dynamo/pull/20774" target="_blank" rel="noopener">Make clippy pass on macOS and fix three macOS test failures</a><span class="st">open</span></div>
-      <div class="openrow"><span class="proj">llama.cpp · #33870</span><a class="t" href="https://github.com/ggml-org/llama.cpp/issues/33870" target="_blank" rel="noopener">Tune the few-row Metal MMA thresholds per GPU family (M1: Q8_0 decode +10% at the crossover)</a><span class="st">awaiting maintainers</span></div>
-      <div class="openrow"><span class="proj">llm-d-router · #4308</span><a class="t" href="https://github.com/llm-d/llm-d-router/issues/4308" target="_blank" rel="noopener">Make endpoint lifecycle a scheduler concept: joining, draining and leaving as states, not a boolean</a><span class="st">design issue, open</span></div>
-    </div>
-    <p class="openfoot">16 open pull requests across these projects. <a href="https://github.com/search?q=author%3Asaylee21+is%3Apr+is%3Aopen+-user%3Asaylee21&amp;type=pullrequests" target="_blank" rel="noopener">See all on GitHub</a>.</p>
   </section>
 
   <section id="writing">
