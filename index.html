@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saylee Bharsakle, LLM Inference Infrastructure</title>
-<meta name="description" content="Saylee Bharsakle finds where LLM requests wait and makes them stop waiting. Routing, discovery and the Kubernetes underneath, in AIBrix and llm-d.">
+<title>Saylee Bharsakle, LLM Inference Engineer</title>
+<meta name="description" content="Saylee Bharsakle, LLM inference engineer. Routing and serving on Kubernetes in vLLM AIBrix and llm-d, plus measured local inference on Apple Silicon. 36 merged PRs upstream, X Articles, resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
     content:''; position:absolute; left:-2%; right:-2%; bottom:.06em; height:.2em; background:var(--pink); opacity:.55; z-index:-1;
     transform:skew(-12deg);
   }
-  .lede{max-width:600px; font-size:clamp(18px, 2.1vw, 21px); color:var(--soft); margin-top:28px;}
+  .lede{max-width:640px; font-size:clamp(18px, 2.1vw, 21px); color:var(--soft); margin-top:28px;}
   .lede b{color:var(--ink);}
 
   .flow{position:relative; margin:40px 0 0; height:330px;}
@@ -72,7 +72,7 @@
   .flow-cap{font-family:var(--mono); font-size:11px; color:var(--soft); text-align:right; margin-top:4px;}
 
   .ticker{background:var(--blue); color:var(--paper); margin:56px 0 90px; overflow:hidden; padding:14px 0; box-shadow:0 6px 0 var(--pink);}
-  .ticker-track{display:flex; gap:48px; width:max-content; animation:tick 38s linear infinite; font-family:var(--mono); font-size:15px; font-weight:700;}
+  .ticker-track{display:flex; gap:48px; width:max-content; animation:tick 46s linear infinite; font-family:var(--mono); font-size:15px; font-weight:700;}
   .ticker-track span{white-space:nowrap;}
   .ticker-track i{font-style:normal; color:var(--yellow);}
   @keyframes tick{to{transform:translateX(-50%);}}
@@ -116,8 +116,7 @@
     font-weight:800; font-size:clamp(90px, 16vw, 170px); line-height:.8; letter-spacing:-.06em; color:var(--pink);
     text-shadow:6px 5px 0 rgba(0,120,191,.85);
   }
-  .count p{font-size:21px; max-width:440px;}
-
+  .count p{font-size:21px; max-width:480px;}
 
   .legend{display:flex; flex-wrap:wrap; gap:8px 20px; font-family:var(--mono); font-size:12px; color:var(--soft); margin-bottom:18px;}
   .legend i{display:inline-block; width:11px; height:11px; border:1.5px solid var(--ink); margin-right:7px; vertical-align:-1px;}
@@ -150,6 +149,7 @@
   .end em{font-style:normal; font-family:var(--mono); font-size:12px; color:var(--soft); margin-top:14px;}
   .divider-path{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); padding:22px 0 10px 62px; border-top:2px dashed var(--ink);}
   .layers > .layer:last-child{border-bottom:2px solid var(--ink);}
+
   .index{list-style:none; counter-reset:w;}
   .index li{
     counter-increment:w; display:grid; grid-template-columns:60px 1fr auto; gap:14px; align-items:baseline;
@@ -161,6 +161,74 @@
   .index a:hover{color:var(--blue); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:3px;}
   .index small{display:block; font-size:15px; color:var(--soft); font-weight:400; margin-top:4px;}
   .index .where{font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--soft);}
+
+  /* Writing on X */
+  .posts{list-style:none; counter-reset:p;}
+  .posts li{
+    counter-increment:p; display:grid; grid-template-columns:60px 1fr; gap:14px;
+    border-top:2px solid var(--ink); padding:20px 0;
+  }
+  .posts li:last-child{border-bottom:2px solid var(--ink);}
+  .posts li::before{content:counter(p, decimal-leading-zero); font-family:var(--mono); font-weight:700; color:var(--pink); line-height:1.7;}
+  .posts a{font-size:23px; font-weight:800; letter-spacing:-.015em; text-decoration:none; line-height:1.2;}
+  .posts a:hover{color:var(--blue); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:3px;}
+  .posts p{font-size:15.5px; color:#3a3650; margin:6px 0 8px; max-width:780px;}
+  .post-meta{display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); margin-bottom:6px;}
+  .post-meta .tagx{color:var(--blue); font-weight:700;}
+  .after-list{font-family:var(--mono); font-size:12px; color:var(--soft); margin-top:16px;}
+  .after-list a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
+
+  /* Local inference lab */
+  .section-note{font-size:17px; color:var(--soft); max-width:780px; margin:-22px 0 36px;}
+  .section-note b{color:var(--ink);}
+  .labs{display:grid; grid-template-columns:1fr 1fr; gap:44px 36px;}
+  .lab{background:#fbf6ec; padding:30px 28px 26px; border:2px solid var(--ink); box-shadow:8px 8px 0 var(--pink);}
+  .lab:nth-child(2){box-shadow:8px 8px 0 var(--blue);}
+  .lab:nth-child(3){box-shadow:8px 8px 0 var(--yellow);}
+  .lab:nth-child(4){box-shadow:8px 8px 0 var(--pink);}
+  .lab h3{font-size:26px; font-weight:800; line-height:1.12; letter-spacing:-.02em; margin:8px 0 18px;}
+  .lab p{font-size:16px; color:#3a3650; margin-bottom:12px;}
+  .lab .margin{margin-top:16px;}
+  .lab .prs a:hover{background:var(--yellow);}
+
+  /* Open work */
+  .section-sub{font-family:var(--mono); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--pink); margin:56px 0 14px;}
+  .openlist{margin-top:4px;}
+  .openrow{display:grid; grid-template-columns:200px minmax(0,1fr) 170px; gap:16px; align-items:baseline; border-top:2px solid var(--ink); padding:14px 0;}
+  .openrow:last-child{border-bottom:2px solid var(--ink);}
+  .openrow .proj{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--soft);}
+  .openrow a.t{font-size:17px; font-weight:700; text-decoration:none; line-height:1.35;}
+  .openrow a.t:hover{color:var(--blue); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
+  .openrow .st{font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--soft); text-align:right; line-height:1.5;}
+  .openfoot{font-family:var(--mono); font-size:12px; color:var(--soft); margin-top:16px;}
+  .openfoot a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
+
+  /* Resume */
+  .resume-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:50px;}
+  .resume-dl{margin:-24px 0 34px;}
+  .resume-dl a{
+    font-family:var(--mono); font-size:13px; font-weight:700; text-decoration:none; display:inline-block;
+    border:2px solid var(--ink); background:var(--yellow); padding:8px 14px; box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .resume-dl a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--pink);}
+  .resume-col h3{font-size:24px; font-weight:800; letter-spacing:-.02em; margin:0 0 14px;}
+  .resume-col p{font-size:16px; color:#3a3650; margin-bottom:10px;}
+  .resume-col p b{color:var(--ink);}
+  .job{border-top:2px solid var(--ink); padding-top:16px; margin-bottom:26px;}
+  .job h4{font-size:20px; font-weight:800; line-height:1.25; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .job .when{font-family:var(--mono); font-size:12px; color:var(--soft); font-weight:400;}
+  .job ul{margin:10px 0 0 18px; font-size:15.5px; color:#3a3650;}
+  .job li{margin-bottom:7px;}
+  .skilltable{width:100%; border-collapse:collapse; margin-bottom:8px;}
+  .skilltable td{padding:11px 0; border-top:1.5px dashed rgba(29,27,51,.3); vertical-align:top; font-size:15.5px; color:#3a3650;}
+  .skilltable tr:last-child td{border-bottom:1.5px dashed rgba(29,27,51,.3);}
+  .skilltable td:first-child{width:118px; padding-right:14px; font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--soft); padding-top:14px;}
+  .projlist{list-style:none;}
+  .projlist li{border-top:1.5px dashed rgba(29,27,51,.3); padding:11px 0; font-size:15.5px; color:#3a3650;}
+  .projlist li:last-child{border-bottom:1.5px dashed rgba(29,27,51,.3);}
+  .projlist b{color:var(--ink);}
+  .projlist a, .job a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:2px;}
 
   .before{display:grid; grid-template-columns:1fr 2fr; gap:30px; align-items:start;}
   .before h2{margin-bottom:0;}
@@ -182,10 +250,12 @@
   .sign{font-family:var(--mono); font-size:12px; color:var(--soft); margin-top:56px;}
 
   @media (max-width:820px){
-    .cases, .before{grid-template-columns:1fr;}
+    .cases, .labs, .before, .resume-grid{grid-template-columns:1fr;}
     .case:nth-child(2){margin-top:0;}
     .flow{height:250px;}
     .flow .lbl{font-size:10px;}
+    .openrow{grid-template-columns:1fr; gap:4px;}
+    .openrow .st{text-align:left;}
   }
   @media (max-width:500px){
     body{font-size:16px;}
@@ -200,7 +270,9 @@
     .index li{grid-template-columns:36px 1fr;}
     .index .where{display:none;}
     .index a{font-size:20px;}
-    .case{padding:26px 20px 22px;}
+    .posts li{grid-template-columns:36px 1fr; gap:10px;}
+    .posts a{font-size:20px;}
+    .case, .lab{padding:26px 20px 22px;}
     .ticker{margin:44px 0 70px;}
   }
   @media (prefers-reduced-motion: reduce){
@@ -216,17 +288,18 @@
     <a class="mark" href="#">saylee<span>.</span>bharsakle</a>
     <nav>
       <a href="#work">work</a>
-      <a href="#open">upstream</a>
+      <a href="#local">local</a>
+      <a href="#upstream">upstream</a>
       <a href="#writing">writing</a>
+      <a href="#resume">resume</a>
       <a href="#contact">contact</a>
     </nav>
   </header>
 
   <div class="hero">
-    <span class="sticker">Routing + serving engineer · open to work</span>
+    <span class="sticker">LLM inference engineer · open to work</span>
     <h1>I make <span class="riso" data-t="requests">requests</span> stop <em>waiting.</em></h1>
-    <p class="lede">I work on how LLM requests get <b>routed and served</b>. Which pod a request goes to, whether it gets in, and whether the router's view of the cluster is true. I find the bottleneck, <b>measure it, and remove it in the open</b>, mostly in <b>AIBrix</b> and <b>llm-d</b>.</p>
-
+    <p class="lede">I work on how LLM requests get <b>routed and served</b>, and on making small models fast on Apple Silicon. On Kubernetes I find where the serving layer is slow or wrong, measure it, and land the fix in the open, mostly in <b>vLLM AIBrix</b> and <b>llm-d</b>. On my M1 I benchmark attention kernels, KV cache layouts and Metal kernels, with raw data and stated limits. <b>36 merged PRs upstream</b> and three years of production software engineering before this.</p>
 
     <div class="flow" id="flow" role="img" aria-label="Animated sketch of requests passing through a bottleneck, a router, and four model pods">
       <canvas id="c"></canvas>
@@ -241,14 +314,18 @@
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
       <span><i>5,006 → 22</i> Redis commands per routing decision</span>
-      <span><i>85 ms → 12 ms</i> p99 at concurrency 32</span>
-      <span><i>110 s</i> of silent staleness, now an alert at <i>30 s</i></span>
-      <span><i>34</i> merged PRs upstream</span>
+      <span><i>90 ms → 13 ms</i> p99, 32 parallel requests</span>
+      <span><i>6.02 s → 153 ms</i> consistency check at 20,000 pods</span>
+      <span><i>8.9 → 14.5 tok/s</i> MLA on MiniCPM3 4B, 4K context</span>
+      <span><i>39.9 → 115 tok/s</i> MiniCPM5 2B on a base M1</span>
+      <span><i>36</i> merged PRs upstream</span>
       <span>AIBrix · llm-d · Kueue · kgateway · Flux · Volcano</span>
       <span><i>5,006 → 22</i> Redis commands per routing decision</span>
-      <span><i>85 ms → 12 ms</i> p99 at concurrency 32</span>
-      <span><i>110 s</i> of silent staleness, now an alert at <i>30 s</i></span>
-      <span><i>34</i> merged PRs upstream</span>
+      <span><i>90 ms → 13 ms</i> p99, 32 parallel requests</span>
+      <span><i>6.02 s → 153 ms</i> consistency check at 20,000 pods</span>
+      <span><i>8.9 → 14.5 tok/s</i> MLA on MiniCPM3 4B, 4K context</span>
+      <span><i>39.9 → 115 tok/s</i> MiniCPM5 2B on a base M1</span>
+      <span><i>36</i> merged PRs upstream</span>
       <span>AIBrix · llm-d · Kueue · kgateway · Flux · Volcano</span>
     </div>
   </div>
@@ -263,75 +340,256 @@
         <h3><a href="https://github.com/vllm-project/aibrix/issues/3463" target="_blank" rel="noopener">Every routing decision was asking Redis about every pod</a></h3>
         <div class="big"><span class="from">5,006</span><span class="arrow">→</span><span class="to">22</span></div>
         <div class="big-cap">Redis commands per decision, 5,000 pods</div>
-        <p>The inflight saturation filter ran before candidate selection, so one request paid a Redis read for each pod in the cluster. I moved it onto the candidate set. p99 at concurrency 32 dropped from 85 to 92 ms to 12.2 to 13.7 ms.</p>
+        <p>The inflight saturation filter ran before candidate selection, so one request paid a Redis read for each pod in the cluster. I moved it onto the candidate set and took p99 routing latency about <b>7x lower</b>, from 90 ms to 13 ms, in a benchmark with 5,000 pods and 32 parallel requests.</p>
         <div class="prs">
           <a href="https://github.com/vllm-project/aibrix/pull/3466" target="_blank" rel="noopener">#3466 pin the count</a>
           <a href="https://github.com/vllm-project/aibrix/pull/3467" target="_blank" rel="noopener">#3467 move the filter</a>
         </div>
-        <div class="margin">Measured on one machine against one real Redis 8.</div>
+        <div class="margin">Measured on one machine against one real Redis 8. Wrote the RFC, the benchmark and the regression test that pins the command count.</div>
       </article>
 
       <article class="case">
         <div class="case-tag">AIBrix · RFC #3552 · 4 PRs merged</div>
         <h3><a href="https://github.com/vllm-project/aibrix/issues/3552" target="_blank" rel="noopener">A gateway that routed to a pod that no longer existed</a></h3>
-        <div class="big"><span class="from">110 s</span><span class="arrow">→</span><span class="to">30 s</span></div>
-        <div class="big-cap">silent and healthy, now an alert</div>
-        <p>I cut one gateway replica off from the API server and deleted a pod. It kept the pod in its routing list for 110 seconds and reported healthy. Now every replica checks reachability every 10 s, alerts after 30 s, and exports how old its watch is, at zero extra requests.</p>
-        <p>I measured before I shipped. An idle watch on Kubernetes 1.29 sent no progress in 300 s, so that metric only turns on for 1.31 and newer.</p>
+        <div class="big"><span class="from">6.02 s</span><span class="arrow">→</span><span class="to">153 ms</span></div>
+        <div class="big-cap">cluster consistency check at 20,000 pods</div>
+        <p>I cut one gateway replica off from the API server and deleted a pod. It kept the pod in its routing list for 110 seconds and reported healthy the whole time. Now every replica checks reachability every 10 s, alerts after 30 s, and exports how old its watch is. At 50,000 pods the check went from failing every time to 440 ms.</p>
+        <p>I measured before I shipped. An idle watch on Kubernetes 1.29 sent no progress in 300 s, so the watch age metric only turns on for 1.31 and newer.</p>
         <div class="prs">
           <a href="https://github.com/vllm-project/aibrix/pull/3555" target="_blank" rel="noopener">#3555 detect</a>
           <a href="https://github.com/vllm-project/aibrix/pull/3569" target="_blank" rel="noopener">#3569 metadata only</a>
           <a href="https://github.com/vllm-project/aibrix/pull/3602" target="_blank" rel="noopener">#3602 watch age</a>
           <a href="https://github.com/vllm-project/aibrix/pull/3607" target="_blank" rel="noopener">#3607 CI on 1.31</a>
         </div>
-        <div class="margin">Next: take a stale replica out of rotation, safely.</div>
+        <div class="margin">Next: take a stale replica out of rotation, built and in testing (<a href="https://github.com/vllm-project/aibrix/pull/3878" target="_blank" rel="noopener">#3878</a>).</div>
       </article>
     </div>
   </section>
 
-  <section id="open">
+  <section id="local">
+    <div class="kicker">Local inference on a base M1</div>
+    <h2>What I measured on<br>my own laptop.</h2>
+    <p class="section-note">A 2020 MacBook Pro with a base <b>M1</b>: 8 GPU cores, 16 GB unified memory, about 68 GB/s. Every number here comes from a run on that machine. Raw data, charts and stated limits live in <b><a href="https://github.com/saylee21/m1-inference-lab" target="_blank" rel="noopener">m1-inference-lab</a></b>, and each experiment has a write-up on X.</p>
+
+    <div class="labs">
+      <article class="lab">
+        <div class="case-tag">m1-inference-lab / mla-metal</div>
+        <h3>MLA on Apple Silicon, with my own Metal kernels</h3>
+        <div class="big"><span class="from">8.9</span><span class="arrow">→</span><span class="to">14.5</span></div>
+        <div class="big-cap">tok/s on MiniCPM3 4B, 4-bit, 4K context (1.64x)</div>
+        <p>mlx-lm stores MLA's keys and values fully expanded, so an 8K chat runs out of memory on a 16 GB M1. I kept the small cache and wrote Metal kernels for the extra math. Decode now runs at 32K context where mlx-lm cannot fit, cache per token drops from 794 KB to 36 KB, and peak memory at a 4K prompt falls from 6.2 GB to 2.8 GB.</p>
+        <p>The honest part: it is 6% slower on an empty chat and 5 to 8% slower at reading the prompt. It wins from about 2K cached tokens on.</p>
+        <div class="prs">
+          <a href="https://github.com/saylee21/m1-inference-lab/tree/main/mla-metal" target="_blank" rel="noopener">code + raw data</a>
+          <a href="https://github.com/saylee21/m1-inference-lab#experiments" target="_blank" rel="noopener">all experiments</a>
+        </div>
+      </article>
+
+      <article class="lab">
+        <div class="case-tag">m1-inference-lab / attention-on-m1</div>
+        <h3>A smaller KV cache only helps when the kernel is memory bound</h3>
+        <div class="big"><span class="to">2.7x · 3.4x</span></div>
+        <div class="big-cap">GQA and MQA decode speed vs MHA at 32K, flash attention on</div>
+        <p>I benchmarked MHA, GQA, MQA and MLA up to 32K context in llama.cpp and MLX. Synthetic models matched real Llama 3.2 1B speed within <b>1%</b>. MLA has the second smallest cache but is slower than GQA at every context, because on the M1 GPU it runs out of compute before bandwidth. A q4_0 KV cache makes MLA <b>6x slower</b> and MHA 2.1x faster.</p>
+        <p>A Metal head-packing prototype also makes the 4-bit GQA attention op about <b>1.2x</b> faster at 32K, though it does not fix MLA.</p>
+        <div class="prs">
+          <a href="https://github.com/saylee21/m1-inference-lab/tree/main/attention-on-m1" target="_blank" rel="noopener">code + raw data</a>
+          <a href="https://x.com/say_lee_x/status/2132559195140706646" target="_blank" rel="noopener">Part 1 on X</a>
+          <a href="https://x.com/say_lee_x/status/2133117437713502620" target="_blank" rel="noopener">Part 2 on X</a>
+        </div>
+      </article>
+
+      <article class="lab">
+        <div class="case-tag">m1-inference-lab / bonsai-vs-qwen3</div>
+        <h3>Is a ternary model a better deal than normal 4-bit?</h3>
+        <div class="big"><span class="to">1.4x faster</span><span class="arrow">·</span><span class="from">7.6 pts lower</span></div>
+        <div class="big-cap">decode gain vs GSM8K loss, Ternary Bonsai 1.7B vs Qwen3 1.7B (p = 0.025)</div>
+        <p>Bonsai's file is 2.3x smaller, but on the M1 the decode gain is only 1.4x: the memory bus sets the speed, not the file size. It gave up 7.6 points on GSM8K. I also found that lm-eval's strict default grader ranked the three models backwards, so I wrote a final-answer grader and checked its disagreements by hand.</p>
+        <div class="prs">
+          <a href="https://github.com/saylee21/m1-inference-lab/tree/main/bonsai-vs-qwen3" target="_blank" rel="noopener">code + raw data</a>
+          <a href="https://x.com/say_lee_x/status/2133957890138644837" target="_blank" rel="noopener">X write-up</a>
+        </div>
+      </article>
+
+      <article class="lab">
+        <div class="case-tag">MiniCPM5 2B on the same M1</div>
+        <h3>From 40 to 115 tokens per second on a 2020 M1</h3>
+        <div class="big"><span class="from">39.9</span><span class="arrow">→</span><span class="to">115</span></div>
+        <div class="big-cap">tok/s median, 20 GSM8K questions, 14/20 to 15/20 correct</div>
+        <p>MiniCPM5 2B 4-bit in MLX, greedy decoding, five-shot prompts. DSpark speculative decoding, a custom 8-token matmul Metal kernel, a GPU-resident decode loop and a 25K-token draft vocabulary (down from 130K) did the work. Every guess is checked by the 2B model, so the answer stays its answer.</p>
+        <p>The limits: that model is about 13x smaller than the M5 Pro run I was chasing, and prompt formats differ. This is not "an M1 beats an M5 Pro". It is how far a 2020 laptop goes when you measure every millisecond.</p>
+        <div class="prs">
+          <a href="https://x.com/say_lee_x/status/2135288097537749332" target="_blank" rel="noopener">X write-up</a>
+          <a href="https://github.com/ggml-org/llama.cpp/issues/33870" target="_blank" rel="noopener">llama.cpp #33870</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="upstream">
     <div class="kicker">Upstream</div>
     <div class="count">
-      <div class="count-n">34</div>
-      <p>merged PRs across <b>9 layers</b> of the stack. <b>21</b> sit on the serving path, and <b>14</b> of those are routing, admission and discovery.</p>
+      <div class="count-n">36</div>
+      <p>merged PRs upstream, in vLLM AIBrix, llm-d, Kueue, kgateway, Flux, Volcano and more. <b>21</b> sit on the serving path, and <b>14</b> of those are routing, admission and discovery.</p>
     </div>
     <div class="legend"><span><i style="background:var(--blue)"></i>AIBrix</span><span><i style="background:var(--pink)"></i>llm-d</span><span><i style="background:var(--yellow)"></i>Kubernetes ecosystem</span><span class="legend-tip">each square is one merged PR, tap it to open</span></div>
     <div class="layers" id="layers"></div>
+
+    <div class="section-sub">Open now</div>
+    <div class="openlist">
+      <div class="openrow"><span class="proj">vLLM AIBrix · RFC #3866</span><a class="t" href="https://github.com/vllm-project/aibrix/issues/3866" target="_blank" rel="noopener">Stop KV event sync index cleanup from stalling prefix-cache routing, 0.2 to 0.4 s at about 1M blocks</a><span class="st">proposed, prototype ready</span></div>
+      <div class="openrow"><span class="proj">vLLM AIBrix · PR #3878</span><a class="t" href="https://github.com/vllm-project/aibrix/pull/3878" target="_blank" rel="noopener">Take a stale gateway replica out of rotation behind --readiness-follows-discovery</a><span class="st">open, in testing</span></div>
+      <div class="openrow"><span class="proj">NVIDIA Dynamo · #829</span><a class="t" href="https://github.com/ai-dynamo/frontend-crates/issues/829" target="_blank" rel="noopener">Tool-call parsers take quadratic time while a parameter streams, 1.9 s to 1.7 ms on 128 KB</a><span class="st">proposed, fix ready</span></div>
+      <div class="openrow"><span class="proj">NVIDIA Dynamo · #20765</span><a class="t" href="https://github.com/ai-dynamo/dynamo/issues/20765" target="_blank" rel="noopener">The frontend keeps routing on stale Kubernetes discovery while /health says 200</a><span class="st">proposed</span></div>
+      <div class="openrow"><span class="proj">NVIDIA Dynamo · PR #20774</span><a class="t" href="https://github.com/ai-dynamo/dynamo/pull/20774" target="_blank" rel="noopener">Make clippy pass on macOS and fix three macOS test failures</a><span class="st">open</span></div>
+      <div class="openrow"><span class="proj">llama.cpp · #33870</span><a class="t" href="https://github.com/ggml-org/llama.cpp/issues/33870" target="_blank" rel="noopener">Tune the few-row Metal MMA thresholds per GPU family (M1: Q8_0 decode +10% at the crossover)</a><span class="st">awaiting maintainers</span></div>
+      <div class="openrow"><span class="proj">llm-d-router · #4308</span><a class="t" href="https://github.com/llm-d/llm-d-router/issues/4308" target="_blank" rel="noopener">Make endpoint lifecycle a scheduler concept: joining, draining and leaving as states, not a boolean</a><span class="st">design issue, open</span></div>
+    </div>
+    <p class="openfoot">16 open pull requests across these projects. <a href="https://github.com/search?q=author%3Asaylee21+is%3Apr+is%3Aopen+-user%3Asaylee21&amp;type=pullrequests" target="_blank" rel="noopener">See all on GitHub</a>.</p>
   </section>
 
   <section id="writing">
-    <div class="kicker">Writing</div>
-    <h2>Notes from the inside.</h2>
+    <div class="kicker">Writing on X</div>
+    <h2>Blogs, on <span class="riso" data-t="X.">X.</span></h2>
+    <p class="section-note">I write X Articles about inference routing, attention kernels and the measurements behind my local-inference work. Nine articles so far, newest first, all at <b><a href="https://x.com/say_lee_x" target="_blank" rel="noopener">@say_lee_x</a></b>.</p>
+    <ol class="posts">
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 25, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2136467797693907222" target="_blank" rel="noopener">Inference Ecosystem (Part 2)</a>
+          <p>Part 1 covered the cloud side; Part 2 moves closer to the end user: on-device and local inference, edge AI, and physical AI.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 24, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2136066393783275798" target="_blank" rel="noopener">Inference Ecosystem (Part 1)</a>
+          <p>If LLM inference feels like a black box, start here. The cloud side with no jargon: chips and compute infrastructure through model builders and sovereign AI.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 22, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2135288097537749332" target="_blank" rel="noopener">How I took local inference on my M1 from 40 to 115 tokens per second</a>
+          <p>MiniCPM5 2B 4-bit on a 2020 M1 and 16 GB: DSpark speculative decoding, a custom 8-token matmul Metal kernel, a GPU-resident decode loop and a 25K draft vocabulary. 39.9 to 115 tok/s median on 20 GSM8K questions, 14/20 to 15/20 correct, with the limits stated.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 18, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2133957890138644837" target="_blank" rel="noopener">The bottlenecks of Bonsai on my M1</a>
+          <p>Ternary Bonsai 1.7B vs Qwen3 1.7B at 4-bit. Bonsai's file is 2.3x smaller and it decodes 1.4x faster, but loses 7.6 points on GSM8K. Where dequantization eats the gain.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 16, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2133117437713502620" target="_blank" rel="noopener">Does what works on cloud GPUs work on my MacBook? (Part 2)</a>
+          <p>Real weights (Llama 3.2 1B, Qwen3-4B), kernel-level timings and KV cache quantization. q4_0 cache makes MHA 2.1x faster and MLA 6x slower; MLA cuts the cache 81% at a cost of 28% perplexity.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 14, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2132559195140706646" target="_blank" rel="noopener">Can my MacBook play by cloud GPU rules? (Part 1)</a>
+          <p>MHA, GQA, MQA and MLA at batch 1 on a base M1 from 0 to 32K context, flash attention on and off. At 32K, MQA hits 37.4 tok/s and GQA 29.6, while MLA gets 14.4 and MHA 11.1.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 12, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2131669364231258492" target="_blank" rel="noopener">Directionless to Inference (Part 1)</a>
+          <p>My entire inference roadmap: everything I studied and the resources that actually worked, condensed into one short article.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 8, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2130234713080229970" target="_blank" rel="noopener">This Architecture Built My Intuition for LLM Inference</a>
+          <p>Where to start with inference. The high-level architecture map that made how all of it fits together finally click.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="post-meta"><span>Dec 3, 2026</span><span class="tagx">X Article</span></div>
+          <a href="https://x.com/say_lee_x/status/2128385993011306505" target="_blank" rel="noopener">Why vLLM alone isn't enough at scale: a beginner's guide to inference routing</a>
+          <p>What vLLM does, where one engine stops, and what a routing layer like AIBrix adds and costs. Ends with my own measurement: 5,006 to 22 Redis commands per routing decision.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="after-list">Follow the thread on X: <a href="https://x.com/say_lee_x" target="_blank" rel="noopener">x.com/say_lee_x</a></p>
+
+    <div class="section-sub">Earlier long reads</div>
     <ol class="index">
-      <li><a href="https://saylee21.github.io/articles/looping.html" target="_blank" rel="noopener">It's just a loop<small>What Inkling 2 Mini changed, and the inference loop underneath</small></a><span class="where">long read</span></li>
-      <li><a href="https://saylee21.github.io/articles/nvdiaAVOarticle.html" target="_blank" rel="noopener">Breaking down NVIDIA's 100 on ARC-AGI-3<small>Same model, 30 to 100 RHAE, and why the system around it matters</small></a><span class="where">long read</span></li>
+      <li><a href="articles/looping.html">It's just a loop<small>What Inkling 2 Mini changed, and the inference loop underneath</small></a><span class="where">long read</span></li>
+      <li><a href="articles/nvdiaAVOarticle.html">Breaking down NVIDIA's 100 on ARC-AGI-3<small>Same model, 30 to 100 RHAE, and why the system around it matters</small></a><span class="where">long read</span></li>
       <li><a href="https://medium.com/@sayleebharsakle2001/every-dashboard-said-success-451069fe59f6" target="_blank" rel="noopener">Every dashboard said success<small>Four stacked bugs in production, zero errors anywhere</small></a><span class="where">medium</span></li>
-      <li><a href="https://saylee21.github.io/articles/e2ee-chat-matrix-sdk.html" target="_blank" rel="noopener">Building E2EE chat with the Matrix SDK<small>Olm, Megolm, cross-signing, device trust</small></a><span class="where">long read</span></li>
+      <li><a href="articles/e2ee-chat-matrix-sdk.html">Building E2EE chat with the Matrix SDK<small>Olm, Megolm, cross-signing, device trust</small></a><span class="where">long read</span></li>
     </ol>
   </section>
 
-  <section class="before">
-    <div>
-      <div class="kicker">Before this</div>
-      <h2>Real-time systems.</h2>
-    </div>
-    <div>
-      <p>Three years building the layer that has to work perfectly or not at all. At iQ Innovations Hub I architected an <b>encrypted Matrix and WebRTC communication suite</b> for a U.S. client, end to end. Messaging, calls, screen sharing and recording from one Flutter codebase, with over 1,000 lines each of native Swift and Kotlin for the platform fights.</p>
-      <p>Plus an insurance portal for a German insurer, hotel analytics dashboards in Next.js, and AR inside Flutter. It is where I learned to care about the failure nobody sees.</p>
+  <section id="resume">
+    <div class="kicker">Resume</div>
+    <h2>What I bring.</h2>
+    <p class="resume-dl"><a href="Saylee_Bharsakle_Resume_Dec2026.pdf" target="_blank" rel="noopener">Download the December 2026 resume (PDF, one page)</a></p>
+    <div class="resume-grid">
+      <div class="resume-col">
+        <h3>Experience</h3>
+        <div class="job">
+          <h4>Software Engineer, iQ Innovations Hub (remote) <span class="when">Sep 2023 to Aug 2026</span></h4>
+          <ul>
+            <li>Owned 6+ client products end to end, working directly with clients in the USA and Germany.</li>
+            <li>Built encrypted messaging and WebRTC calling with native Swift and Kotlin modules and a self-hosted push gateway.</li>
+            <li>Traced production push failures to four separate root causes in a 19-day investigation.</li>
+            <li>Shipped an OpenAI API feature that writes daily hotel briefings.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h4>Education <span class="when">2019 to 2023</span></h4>
+          <p><b>B.E. Computer Science Engineering</b>, College of Engineering and Technology, Akola.</p>
+        </div>
+        <div class="job">
+          <h4>Community</h4>
+          <ul>
+            <li>Builds in public on X as <a href="https://x.com/say_lee_x" target="_blank" rel="noopener">@say_lee_x</a>, writing about LLM inference for 2.7K followers (Dec 2026).</li>
+            <li>Runs a community of inference engineers with 200+ participants.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="resume-col">
+        <h3>Toolkit</h3>
+        <table class="skilltable">
+          <tr><td>Languages</td><td>Go, Python, TypeScript, SQL, Dart</td></tr>
+          <tr><td>Inference</td><td>vLLM, SGLang, AIBrix, llm-d, KV cache, prefix caching, continuous batching, quantization, roofline analysis</td></tr>
+          <tr><td>Local + kernels</td><td>llama.cpp, MLX, Metal kernels, Apple Silicon, attention layouts (MHA, GQA, MQA, MLA), speculative decoding</td></tr>
+          <tr><td>Infrastructure</td><td>Kubernetes (controllers, informers, envtest, kind), Redis, Envoy, Prometheus, Helm, Docker, CI</td></tr>
+        </table>
+
+        <h3 style="margin-top:32px">More open source</h3>
+        <ul class="projlist">
+          <li><b>llm-d-router</b> (11 merged): stopped two models from sharing one prefix cache (<a href="https://github.com/llm-d/llm-d-router/pull/3378" target="_blank" rel="noopener">#3378</a>), cancelled queued requests after the client disconnects (<a href="https://github.com/llm-d/llm-d-router/pull/3674" target="_blank" rel="noopener">#3674</a>), added SGLang model name rewriting (<a href="https://github.com/llm-d/llm-d-router/pull/3375" target="_blank" rel="noopener">#3375</a>).</li>
+          <li><b>AIBrix</b> (12 merged): fixed a token latency metric that always reported 1 (<a href="https://github.com/vllm-project/aibrix/pull/3332" target="_blank" rel="noopener">#3332</a>), added speech request routing (<a href="https://github.com/vllm-project/aibrix/pull/3024" target="_blank" rel="noopener">#3024</a>).</li>
+          <li><b>Kubernetes ecosystem</b>: Kueue (4), kgateway (2), Volcano, llm-d, Flux (4), including topology-aware scheduling and GOMAXPROCS fixes.</li>
+          <li><b><a href="https://github.com/saylee21/openai-gateway-conformance" target="_blank" rel="noopener">OpenAI Gateway Conformance</a></b>: my LLM gateway contract suite. 20 tests; 20/20 pass against a correct mock, 11/11 injected faults caught, LiteLLM 1.108.0 passes 16/20.</li>
+          <li><b><a href="https://saylee21.github.io/inference-infra-from-zero/" target="_blank" rel="noopener">Inference Infrastructure from Zero</a></b>: public textbooks for learning inference infrastructure by building and measuring (CC BY 4.0).</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <footer class="contact" id="contact">
     <div class="kicker">Hiring for inference?</div>
     <h2>Got a slow <span class="riso" data-t="p99?">p99?</span></h2>
-    <p>I'm looking for a full-time role in LLM serving and inference infrastructure. Send me the bottleneck.</p>
+    <p>I'm looking for a full-time role in LLM serving and inference infrastructure, in India or remote. Send me the bottleneck.</p>
     <div class="links">
-      <a class="main" href="mailto:sayleebharsakle2001@gmail.com">email me</a>
+      <a class="main" href="mailto:sayleebharsakle@gmail.com">email me</a>
+      <a href="Saylee_Bharsakle_Resume_Dec2026.pdf" target="_blank" rel="noopener">resume (pdf)</a>
       <a href="https://github.com/saylee21" target="_blank" rel="noopener">github</a>
       <a href="https://x.com/say_lee_x" target="_blank" rel="noopener">x / twitter</a>
       <a href="https://www.linkedin.com/in/sayleebharsakle/" target="_blank" rel="noopener">linkedin</a>
     </div>
-    <div class="sign">Building in public.</div>
+    <div class="sign">Building in public. Last updated Dec 26, 2026.</div>
   </footer>
 
 </div>
@@ -416,18 +674,19 @@
 
 <script>
 (() => {
-  const R = { a: 'vllm-project/aibrix', r: 'llm-d/llm-d-router', d: 'llm-d/llm-d', kg: 'kgateway-dev/kgateway', ku: 'kubernetes-sigs/kueue', v: 'volcano-sh/volcano', f: 'fluxcd/flux2', fp: 'fluxcd/pkg', fi: 'fluxcd/image-automation-controller', fg: 'fluxcd/go-git-providers' };
-  const C = { a: 'var(--blue)', r: 'var(--pink)', d: 'var(--pink)', kg: 'var(--yellow)', ku: 'var(--yellow)', v: 'var(--yellow)', f: 'var(--yellow)', fp: 'var(--yellow)', fi: 'var(--yellow)', fg: 'var(--yellow)' };
+  const R = { a: 'vllm-project/aibrix', r: 'llm-d/llm-d-router', d: 'llm-d/llm-d', kg: 'kgateway-dev/kgateway', ku: 'kubernetes-sigs/kueue', v: 'volcano-sh/volcano', f: 'fluxcd/flux2', fp: 'fluxcd/pkg', fi: 'fluxcd/image-automation-controller', fg: 'fluxcd/go-git-providers', t: 'LogicalGuy77/tldr' };
+  const C = { a: 'var(--blue)', r: 'var(--pink)', d: 'var(--pink)', kg: 'var(--yellow)', ku: 'var(--yellow)', v: 'var(--yellow)', f: 'var(--yellow)', fp: 'var(--yellow)', fi: 'var(--yellow)', fg: 'var(--yellow)', t: 'var(--yellow)' };
   const L = [
     { n: 'Request API', d: 'OpenAI, Anthropic and SGLang request and response handling', p: [['a',3024,'Route /v1/audio/speech through the gateway'],['r',3803,'Keep an explicit zero cache read in Anthropic usage'],['r',3375,'Read and rewrite the SGLang model name']] },
     { n: 'Gateway', d: 'kgateway leader election and GOMAXPROCS', p: [['kg',14987,'Let Go choose GOMAXPROCS from the live CPU limit'],['kg',14828,'Make leader election durations configurable']] },
     { n: 'Routing', core: 1, d: 'candidate selection, prefix hashing, the endpoint picker', p: [['a',3466,'Pin the Redis command count of one routing decision'],['a',3467,'Run the inflight saturation filter on the candidate set'],['r',3378,'Separate model and cache salt in the prefix block hash seed'],['r',3484,'Release per-request producer state on early return'],['r',3672,'Cover the default utilization filter with prefix affinity'],['r',3673,'Assert the effective default EPP configuration'],['r',3688,'Select the token producer backend explicitly']] },
     { n: 'Admission + flow control', core: 1, d: 'who gets in, who waits, who gets shed', p: [['r',3674,'Cancel an abandoned enqueue the client cannot address'],['r',3944,'Age a flow from when its last connection closes'],['r',3950,'Mark a shed request as rejected']] },
-    { n: 'Discovery + metrics', core: 1, d: 'keeping the router’s view of pods and load true', p: [['a',3555,'Detect a gateway replica’s stale discovery'],['a',3569,'List only object metadata for the consistency check'],['a',3602,'Export the Pod watch progress age'],['a',3332,'Fix the avg TPOT metric']] },
+    { n: 'Discovery + metrics', core: 1, d: 'keeping the router\u2019s view of pods and load true', p: [['a',3555,'Detect a gateway replica\u2019s stale discovery'],['a',3569,'List only object metadata for the consistency check'],['a',3602,'Export the Pod watch progress age'],['a',3332,'Fix the avg TPOT metric']] },
     { n: 'Serving deployment', d: 'Helm charts, model weights cached per node', p: [['r',4014,'Scope the proxy ConfigMap name to the release'],['d',2869,'Cache model weights per node']] },
     { off: 1, n: 'Files + batch', d: 'the Files API and the batch job service', p: [['a',2979,'Encode non-ASCII filenames in Files API headers'],['a',2977,'Enforce the reader size limit on bytes actually read'],['a',3000,'Fix a timezone-dependent expiry test'],['a',2959,'Fix a flaky metadata service crash test']] },
-    { off: 1, n: 'Cluster scheduling', d: 'Kueue and Volcano', p: [['ku',18118,'TAS: drop every unhealthy node the new assignment leaves'],['ku',17782,'Spell out previous in Workload update log keys'],['ku',17641,'Show the ProvisioningRequest retry loop'],['v',6205,'Restore an unevicted victim in predicates node info']] },
+    { off: 1, n: 'Cluster scheduling', d: 'Kueue and Volcano', p: [['ku',18118,'TAS: drop every unhealthy node the new assignment leaves'],['ku',17782,'Spell out previous in Workload update log keys'],['ku',17641,'Show the ProvisioningRequest retry loop'],['ku',18119,'Give the Kueue manage pages unique, spaced navigation weights'],['v',6205,'Restore an unevicted victim in predicates node info']] },
     { off: 1, n: 'Delivery + CI', d: 'Flux, and envtest on Kubernetes 1.31', p: [['a',3607,'Run envtest-based tests on Kubernetes 1.31'],['f',6124,'Run go fix before the dirty check'],['fp',1382,'Run go fix in every module'],['fi',1125,'Run go fix as part of make test'],['fg',331,'Run go fix as part of make test']] },
+    { off: 1, n: 'Community build', d: 'tldr: narrated architecture videos for repos, front end', p: [['t',1,'Restyle the front end with a light theme and new logo']] },
   ];
   const box = document.getElementById('layers');
   const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
